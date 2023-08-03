@@ -9,8 +9,9 @@ try:
     j = e.job
 
     # Read priority from the provided JSON file
-    with open(JSON_FILE_PATH, 'r') as file:
-        priorities = json.load(file)
+    file = open(JSON_FILE_PATH, 'r')
+    priorities = json.load(file)
+    file.close()
 
     # Get user's priority, default to 200 (highest) if not found
     user_priority = priorities.get(j.User, 200)
